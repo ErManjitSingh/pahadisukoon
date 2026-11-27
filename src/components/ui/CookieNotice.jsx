@@ -29,8 +29,8 @@ export default function CookieNotice() {
     <div className="fixed bottom-0 inset-x-0 z-[60] p-4 md:p-6 pointer-events-none">
       <div className="pointer-events-auto max-w-3xl mx-auto bg-dark text-white rounded-2xl px-5 py-4 md:px-6 md:py-5 flex flex-col md:flex-row md:items-center gap-4 border border-white/10">
         <p className="text-sm text-white/80 flex-1 leading-relaxed">
-          We use Google Ads cookies to measure conversions (calls, WhatsApp, bookings) and improve
-          our ads. See our{" "}
+          We use cookies to understand how you reach us (calls, WhatsApp, bookings) and to keep the
+          site working well. See our{" "}
           <Link to="/privacy-policy" className="text-secondary underline underline-offset-2">
             Privacy Policy
           </Link>

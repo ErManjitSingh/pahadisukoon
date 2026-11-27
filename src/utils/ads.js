@@ -7,7 +7,7 @@ export const GOOGLE_ADS = {
    * Optional: paste WhatsApp / Book conversion labels here when created in Ads.
    * Until then we still fire measurable gtag events (whatsapp_click / book_now_click).
    */
-  whatsappConversion: null,
+  whatsappConversion: "AW-18379199827/oixoCKzd4MAdENOq8btE",
   bookConversion: null,
 };
 
