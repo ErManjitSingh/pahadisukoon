@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { images } from "../../utils/images";
 import { SITE } from "../../utils/constants";
+import { handleBookClick } from "../../utils/ads";
 import Button from "../ui/Button";
 
 export default function CTA() {
@@ -59,6 +60,7 @@ export default function CTA() {
             variant="secondary"
             size="lg"
             className="group"
+            onClick={(e) => handleBookClick(e, SITE.bookingUrl)}
           >
             Book Now
             <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />

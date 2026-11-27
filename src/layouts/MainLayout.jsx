@@ -3,6 +3,7 @@ import Footer from "../components/footer/Footer";
 import BackToTop from "../components/ui/BackToTop";
 import WhatsAppFloat from "../components/ui/WhatsAppFloat";
 import CallFloat from "../components/ui/CallFloat";
+import CookieNotice from "../components/ui/CookieNotice";
 
 export default function MainLayout({ children }) {
   return (
@@ -13,6 +14,7 @@ export default function MainLayout({ children }) {
       <BackToTop />
       <CallFloat />
       <WhatsAppFloat />
+      <CookieNotice />
     </>
   );
 }

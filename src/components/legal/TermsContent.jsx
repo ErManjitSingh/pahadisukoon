@@ -1,6 +1,9 @@
 import { SITE } from "../../utils/constants";
+import { handleCallClick } from "../../utils/ads";
 
 export default function TermsContent({ showTitle = true }) {
+  const telUrl = `tel:${SITE.phone.replace(/\s+/g, "")}`;
+
   return (
     <div className="text-text leading-relaxed">
       {showTitle ? (
@@ -98,7 +101,11 @@ export default function TermsContent({ showTitle = true }) {
             </li>
             <li>
               Phone / WhatsApp:{" "}
-              <a className="text-primary hover:text-secondary transition-colors" href={`tel:${SITE.phone}`}>
+              <a
+                className="text-primary hover:text-secondary transition-colors"
+                href={telUrl}
+                onClick={(e) => handleCallClick(e, telUrl)}
+              >
                 {SITE.phone}
               </a>
             </li>

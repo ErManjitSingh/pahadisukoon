@@ -36,6 +36,7 @@ export const COTTAGES = [
   {
     id: 1,
     title: "Mountain View Eco A-Frame Cottage",
+    roomTypeId: 22442,
     description:
       "Eco A-frame cottage with sweeping mountain views, private balcony, and modern comforts — ideal for a peaceful Himalayan escape near McLeod Ganj.",
     guests: 4,
@@ -50,6 +51,7 @@ export const COTTAGES = [
   {
     id: 2,
     title: "River View Eco A-Frame Cottage",
+    roomTypeId: 22969,
     description:
       "Wake up to the sound of the river in this eco A-frame cottage with private balcony, ensuite bathroom, and warm wooden interiors.",
     guests: 4,

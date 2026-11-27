@@ -1,60 +1,78 @@
 import { SITE } from "../../utils/constants";
+import { handleCallClick } from "../../utils/ads";
 
 export default function PrivacyContent({ showTitle = true }) {
+  const telUrl = `tel:${SITE.phone.replace(/\s+/g, "")}`;
   return (
     <div className="text-text leading-relaxed">
       {showTitle ? (
         <>
           <h2 className="font-heading text-3xl md:text-4xl text-primary mb-3">Privacy Policy</h2>
-          <p className="text-sm text-text/70 mb-6">Last updated: July 9, 2026</p>
+          <p className="text-sm text-text/70 mb-6">Last updated: November 27, 2026</p>
         </>
       ) : (
-        <p className="text-sm text-text/70 mb-6">Last updated: July 9, 2026</p>
+        <p className="text-sm text-text/70 mb-6">Last updated: November 27, 2026</p>
       )}
 
       <p className="mb-6">
-        The Pahadi Sukoon website is for informational purposes only. We do not use login systems,
-        registration forms, payment forms, or any automated data collection on this website.
+        This Privacy Policy explains how Pahadi Sukoon (“we”, “us”) uses information when you visit{" "}
+        {SITE.name === "PAHADI SUKOON" ? "pahadisukoon.com" : "our website"} or contact us about a stay.
       </p>
 
       <div className="space-y-6">
         <div>
-          <h3 className="font-heading text-xl text-primary mb-2">Website Data Collection</h3>
+          <h3 className="font-heading text-xl text-primary mb-2">Information We Collect</h3>
           <p>
-            When you browse our website, we do not automatically collect your name, email, phone number,
-            or any personal data. This website does not use tracking cookies, analytics tools, or user
-            accounts.
+            We do not require login or account registration on this website. If you contact us by phone,
+            WhatsApp, or email, we only use the details you share (such as name, phone number, and stay
+            dates) to respond to your enquiry or booking.
           </p>
         </div>
 
         <div>
-          <h3 className="font-heading text-xl text-primary mb-2">When You Contact Us</h3>
+          <h3 className="font-heading text-xl text-primary mb-2">Cookies &amp; Advertising</h3>
+          <p className="mb-2">
+            We use Google Ads (tag ID AW-18379199827) and related cookies / pixels to:
+          </p>
+          <ul className="list-disc pl-5 space-y-1 mb-2">
+            <li>Measure conversions such as click-to-call, WhatsApp enquiries, and Book Now clicks</li>
+            <li>Understand which ads and keywords lead to enquiries</li>
+            <li>Improve campaign performance and show relevant ads</li>
+          </ul>
           <p>
-            If you contact us by phone, WhatsApp, or email, we only use the information you voluntarily
-            share (such as your name, contact number, and booking dates) to respond to your enquiry or
-            process your booking.
+            Google may process data according to its own policies. You can learn more at{" "}
+            <a
+              className="text-primary hover:text-secondary transition-colors"
+              href="https://policies.google.com/privacy"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Google Privacy Policy
+            </a>
+            {" "}and manage ad personalization via Google’s ad settings.
           </p>
         </div>
 
         <div>
-          <h3 className="font-heading text-xl text-primary mb-2">Bookings via Booking.com</h3>
+          <h3 className="font-heading text-xl text-primary mb-2">Third-Party Booking</h3>
           <p>
-            If you book through Booking.com or any third-party platform, their own privacy policy
-            applies. We only receive the details necessary to confirm and manage your reservation.
+            Bookings may be completed on our booking engine (pripgo / Bookingjini) or other platforms.
+            Those services have their own privacy policies. We only receive reservation details needed
+            to host your stay.
           </p>
         </div>
 
         <div>
           <h3 className="font-heading text-xl text-primary mb-2">Data Sharing</h3>
           <p>
-            We do not sell or rent your personal information to third parties. Information may only be
-            shared when required by law.
+            We do not sell or rent your personal information. We may share information with service
+            providers (such as Google for advertising measurement) or when required by law.
           </p>
         </div>
 
         <div>
           <h3 className="font-heading text-xl text-primary mb-2">Contact</h3>
-          <p className="mb-2">For any privacy-related questions, please contact us:</p>
+          <p className="mb-2">For privacy-related questions:</p>
           <ul className="space-y-1">
             <li><strong>Pahadi Sukoon</strong></li>
             <li>{SITE.address}</li>
@@ -66,7 +84,11 @@ export default function PrivacyContent({ showTitle = true }) {
             </li>
             <li>
               Phone:{" "}
-              <a className="text-primary hover:text-secondary transition-colors" href={`tel:${SITE.phone}`}>
+              <a
+                className="text-primary hover:text-secondary transition-colors"
+                href={telUrl}
+                onClick={(e) => handleCallClick(e, telUrl)}
+              >
                 {SITE.phone}
               </a>
             </li>

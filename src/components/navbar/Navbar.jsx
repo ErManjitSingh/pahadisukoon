@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { useScrollPosition } from "../../hooks/useScrollPosition";
 import { NAV_LINKS, SITE } from "../../utils/constants";
+import { handleBookClick } from "../../utils/ads";
 import { images } from "../../utils/images";
 import Button from "../ui/Button";
 import TopInfoBar from "./TopInfoBar";
@@ -88,6 +89,7 @@ export default function Navbar() {
                 href={SITE.bookingUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={(e) => handleBookClick(e, SITE.bookingUrl)}
                 className={solidNav ? "btn-primary" : "btn-secondary"}
               >
                 Book Now
@@ -143,6 +145,7 @@ export default function Navbar() {
                   variant="primary"
                   size="md"
                   className="mt-4 w-full"
+                  onClick={(e) => handleBookClick(e, SITE.bookingUrl)}
                 >
                   Book Now
                 </Button>

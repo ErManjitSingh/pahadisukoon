@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { images } from "../../utils/images";
 import { SITE } from "../../utils/constants";
+import { handleBookClick } from "../../utils/ads";
 import Button from "../ui/Button";
 import WeatherWidget from "../ui/WeatherWidget";
 import { heroTextReveal } from "../../animations/variants";
@@ -103,6 +104,7 @@ export default function Hero() {
               rel="noopener noreferrer"
               variant="outline"
               size="lg"
+              onClick={(e) => handleBookClick(e, SITE.bookingUrl)}
             >
               Book Now
             </Button>

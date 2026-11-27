@@ -3,9 +3,14 @@ import { Link } from "react-router-dom";
 import { FaInstagram, FaFacebook, FaWhatsapp } from "react-icons/fa";
 import { SITE, NAV_LINKS } from "../../utils/constants";
 import { images } from "../../utils/images";
+import { handleCallClick, handleWhatsAppClick } from "../../utils/ads";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
+  const telUrl = `tel:${SITE.phone.replace(/\s+/g, "")}`;
+  const whatsappUrl = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(
+    "Hi! I'd like to enquire about a stay at Pahadi Sukoon.",
+  )}`;
 
   return (
     <footer id="contact" className="bg-dark text-white/80">
@@ -40,9 +45,10 @@ export default function Footer() {
                 <FaFacebook size={18} />
               </a>
               <a
-                href={`https://wa.me/${SITE.whatsapp}`}
+                href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={(e) => handleWhatsAppClick(e, whatsappUrl)}
                 className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-secondary hover:text-dark transition-all duration-300"
                 aria-label="WhatsApp"
               >
@@ -76,7 +82,11 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-3 text-sm">
                 <Phone size={16} className="text-secondary flex-shrink-0" />
-                <a href={`tel:${SITE.phone}`} className="text-white/60 hover:text-secondary transition-colors">
+                <a
+                  href={telUrl}
+                  onClick={(e) => handleCallClick(e, telUrl)}
+                  className="text-white/60 hover:text-secondary transition-colors"
+                >
                   {SITE.phone}
                 </a>
               </li>
@@ -95,9 +105,10 @@ export default function Footer() {
               Have questions or want to book directly? Reach us on WhatsApp for instant assistance.
             </p>
             <a
-              href={`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent("Hi! I'd like to enquire about a stay at Pahadi Sukoon.")}`}
+              href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={(e) => handleWhatsAppClick(e, whatsappUrl)}
               className="inline-flex items-center gap-2 px-5 py-3 bg-[#25D366] text-white rounded-xl text-sm font-semibold hover:bg-[#20bd5a] transition-colors"
             >
               <FaWhatsapp size={18} />
